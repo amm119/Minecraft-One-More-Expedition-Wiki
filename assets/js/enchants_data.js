@@ -2690,9 +2690,9 @@ window.ALL_ENCHANTMENTS = [
     "supported_display": "Fishing Rods",
     "exclusive_groups": [],
     "conflicts": [],
-    "description": "12% chance on cast to drift into another unlocked dimension's catch pool, plus 40% chance on sea creature kill to siphon +25% bonus Essence from another dimension (e.g., Magma/Void while in Overworld).",
+    "description": "40% chance on sea creature kill to siphon +25% bonus Essence from another dimension (e.g., Magma or Void Essence while fishing in the Overworld).",
     "give_command": "/give @p enchanted_book[enchantments={levels:{\"expedition_fishing:dimensional_drift\":1}}] 1",
-    "desc_vi": "12% cơ hội khi câu lạc sang pool vùng không gian khác đã mở khóa, đồng thời 40% cơ hội khi hạ thủy quái hút thêm +25% Essence từ chiều không gian khác (ví dụ ở Overworld vẫn nhận thêm Magma/Void Essence).",
+    "desc_vi": "40% cơ hội khi hạ thủy quái hút thêm +25% Essence từ chiều không gian khác (ví dụ câu ở Overworld vẫn nhận thêm Magma hoặc Void Essence).",
     "item_cats": [
       "fishing_rod"
     ]
