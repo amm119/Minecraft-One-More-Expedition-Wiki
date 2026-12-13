@@ -2690,9 +2690,9 @@ window.ALL_ENCHANTMENTS = [
     "supported_display": "Fishing Rods",
     "exclusive_groups": [],
     "conflicts": [],
-    "description": "When fishing in the Nether or The End, grants a 10% chance to pull an extra catch from adjacent dimensional pools.",
+    "description": "12% chance on cast to drift into another unlocked dimension's catch pool, plus 40% chance on sea creature kill to siphon +25% bonus Essence from another dimension (e.g., Magma/Void while in Overworld).",
     "give_command": "/give @p enchanted_book[enchantments={levels:{\"expedition_fishing:dimensional_drift\":1}}] 1",
-    "desc_vi": "Khi câu ở Nether hoặc The End, có 10% cơ hội kéo thêm 1 phần thưởng từ vùng không gian lân cận.",
+    "desc_vi": "12% cơ hội khi câu lạc sang pool vùng không gian khác đã mở khóa, đồng thời 40% cơ hội khi hạ thủy quái hút thêm +25% Essence từ chiều không gian khác (ví dụ ở Overworld vẫn nhận thêm Magma/Void Essence).",
     "item_cats": [
       "fishing_rod"
     ]
