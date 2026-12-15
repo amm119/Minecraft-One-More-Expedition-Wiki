@@ -652,6 +652,14 @@
       color: #7dd3fc;
       border-color: rgba(56, 189, 248, 0.28);
     }
+    /* Biome tab: mob tags colored by rarity (same palette as Thủy Quái & Bosses tab) */
+    .mini-tag.mob-rar-COMMON { background: var(--common-soft); color: var(--common); border-color: var(--common-border); }
+    .mini-tag.mob-rar-UNCOMMON { background: var(--uncommon-soft); color: var(--uncommon); border-color: var(--uncommon-border); }
+    .mini-tag.mob-rar-RARE { background: var(--rare-soft); color: var(--rare); border-color: var(--rare-border); }
+    .mini-tag.mob-rar-EPIC { background: var(--epic-soft); color: var(--epic); border-color: var(--epic-border); }
+    .mini-tag.mob-rar-LEGENDARY { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-border); }
+    .mini-tag.mob-rar-MYTHIC { background: var(--mythic-soft); color: var(--mythic); border-color: var(--mythic-border); }
+    .mini-tag.mob-rar-SPECIAL { background: var(--special-soft); color: var(--special); border-color: var(--special-border); }
 
     /* Compact Table View for Mobs */
     .table-wrapper {
@@ -1319,5 +1327,6 @@
   <script src="assets/js/fishing_data.js?v=20261212f"></script>
   <script src="assets/js/enchants_data.js?v=20261212f"></script>
   <script src="assets/pages/fishing.js?v=20261212f"></script>
+  <script src="assets/pages/fishing-biome-rarity.js?v=20261215b"></script>
 </body>
 </html>
