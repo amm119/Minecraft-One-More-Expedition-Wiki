@@ -11044,20 +11044,22 @@ window.ALL_ENCHANTMENTS = [
     "tradeable": false,
     "loot": true,
     "source_pack": "expedition_fishing",
-    "supported_items": "#minecraft:enchantable/weapon",
+    "supported_items": "#enchantencore:weapons",
     "gear_categories": [
       "tool"
     ],
-    "supported_display": "Fishing Rods",
+    "supported_display": "Weapons (Sword, Axe, Spear, Mace, Trident) & Fishing Rods",
     "exclusive_groups": [],
     "conflicts": [],
     "description": "Deals +1.5 bonus base damage per level against Sea Creatures.",
     "give_command": "/give @p enchanted_book[enchantments={levels:{\"expedition_fishing:abyssal_slayer\":5}}] 1",
     "desc_vi": "Gây thêm +1.5 sát thương cơ bản mỗi cấp lên các Thủy Quái khi câu cá.",
     "item_cats": [
-      "fishing_rod",
-      "sword"
-    ]
+        "fishing_rod",
+        "sword",
+        "axe_mace",
+        "trident_spear"
+      ]
   },
   {
     "id": "expedition_quests:adventurer",
