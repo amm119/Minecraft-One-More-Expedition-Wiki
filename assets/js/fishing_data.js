@@ -19364,7 +19364,6 @@ window.FISHING_WIKI_DATA = {
           "expedition_fishing:abyssal_protection",
           "expedition_fishing:abyssal_slayer",
           "expedition_fishing:angler_instinct",
-          "expedition_fishing:bait_saver",
           "expedition_fishing:deep_water",
           "expedition_fishing:essence_siphon",
           "expedition_fishing:fishermans_feast",
