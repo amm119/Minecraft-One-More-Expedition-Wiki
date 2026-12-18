@@ -529,6 +529,39 @@ window.ALL_ENCHANTMENTS = [
     ]
   },
   {
+    "id": "expedition:nightmares_echo",
+    "namespace": "expedition",
+    "raw_name": "nightmares_echo",
+    "name": "Nightmare's Echo",
+    "name_vi": "Nightmare's Echo",
+    "tier": "ultimate",
+    "tier_order": 1,
+    "max_level": 5,
+    "anvil_cost": 8,
+    "table": false,
+    "table_weight": 1,
+    "tradeable": false,
+    "loot": false,
+    "source_pack": "vanilla",
+    "supported_items": "#minecraft:pickaxes",
+    "gear_categories": [
+      "tool"
+    ],
+    "supported_display": "Pickaxes",
+    "exclusive_groups": [
+      "Ultimate (Max 1/item)"
+    ],
+    "conflicts": [
+      "expedition:divans_blessing"
+    ],
+    "description": "Effect: ??? | How to obtain: ??? — A shattered echo from the depths of Mythical vessels awaits awakening. [ULTIMATE]",
+    "desc_vi": "Chức năng: ??? | Cách sở hữu: ??? — Tiếng vọng vỡ vụn từ những chiếc rương Mythical đang chờ được đánh thức. [ULTIMATE]",
+    "give_command": "???",
+    "item_cats": [
+      "pickaxe"
+    ]
+  },
+  {
     "id": "enchantencore:dolphin_blessing",
     "namespace": "enchantencore",
     "raw_name": "dolphin_blessing",
