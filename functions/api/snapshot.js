@@ -38,6 +38,9 @@ export async function onRequestGet({ request, env, waitUntil }) {
   }
 
   const response = new Response(object.body, {
+    // Without encodeBody:"manual" the Workers runtime strips the
+    // content-encoding header and browsers receive raw gzip bytes.
+    encodeBody: "manual",
     headers: {
       "content-type": "application/json; charset=utf-8",
       "content-encoding": "gzip",
