@@ -9,6 +9,15 @@
 // }
 //
 // Bindings: DB (D1), STATS_KV (Workers KV). Secret: INGEST_SECRET.
+//
+// Sanity guard: the first chunk carries the overview, so it is checked
+// against the overview already in KV before anything is written. A
+// snapshot whose player count collapses or whose total balance jumps by
+// an order of magnitude (e.g. AllayOps reading a test server's data root)
+// is rejected with 422; the pusher then aborts before the R2 archive and
+// does not advance its state file, so the good data stays live and the
+// next correct cycle retries in full. For an intentional reset/reseed,
+// send header "x-ingest-force: 1" to bypass the comparison.
 
 const MAX_PLAYERS_PER_REQUEST = 40;
 
@@ -37,6 +46,37 @@ export async function onRequestPost({ request, env }) {
   const players = Array.isArray(payload.players) ? payload.players : [];
   if (players.length > MAX_PLAYERS_PER_REQUEST) {
     return json({ ok: false, error: `too many players, max ${MAX_PLAYERS_PER_REQUEST}` }, 413);
+  }
+
+  if (payload.overview && typeof payload.overview === "object"
+      && request.headers.get("x-ingest-force") !== "1") {
+    const server = payload.overview.server || {};
+    const newCount = Number(server.players_count);
+    const newBalance = Number(server.total_balance_circulation);
+    if (!Number.isFinite(newCount) || newCount <= 0
+        || !Number.isFinite(newBalance) || newBalance < 0) {
+      return json({ ok: false, error: "overview missing players_count/total_balance_circulation" }, 422);
+    }
+    const existingRaw = await env.STATS_KV.get("stats:overview");
+    if (existingRaw) {
+      let existing = null;
+      try { existing = JSON.parse(existingRaw)?.server || null; } catch { /* treat as no baseline */ }
+      const oldCount = Number(existing?.players_count);
+      const oldBalance = Number(existing?.total_balance_circulation);
+      if (Number.isFinite(oldCount) && oldCount >= 100 && newCount < oldCount * 0.5) {
+        return json({
+          ok: false,
+          error: `rejected: players_count ${newCount} vs existing ${oldCount} (possible wrong data source; send x-ingest-force: 1 to override)`,
+        }, 422);
+      }
+      if (Number.isFinite(oldBalance) && oldBalance > 0
+          && (newBalance > oldBalance * 10 || newBalance < oldBalance * 0.1)) {
+        return json({
+          ok: false,
+          error: `rejected: total_balance_circulation ${newBalance} vs existing ${oldBalance} (possible wrong data source; send x-ingest-force: 1 to override)`,
+        }, 422);
+      }
+    }
   }
 
   const statements = [];
