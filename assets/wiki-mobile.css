@@ -1,0 +1,368 @@
+/* Shared mobile / portrait-phone optimizations for all One More Expedition Wiki pages.
+   Loaded after the page's inline <style> so these rules win the cascade.
+   Desktop layout is untouched: everything lives inside the media queries below. */
+
+@media (max-width: 760px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: rgba(245, 196, 81, 0.16);
+  }
+
+  img,
+  svg,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* Keep the last line of content clear of the floating Menu button and the
+     phone's home indicator. */
+  .page-wrap,
+  .container,
+  .main-layout {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Unified sticky header: compact brand row + single swipeable nav row. */
+  .ome-header {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .ome-brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ome-brand-title {
+    font-size: 0.9rem;
+  }
+
+  .ome-brand-sub {
+    font-size: 0.66rem;
+  }
+
+  .ome-header-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ome-nav {
+    width: 100%;
+    order: 3;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .ome-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ome-nav-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* Hero / banner cards stack and shrink so the title fits without zooming. */
+  .hero-card,
+  .hero-banner,
+  .biome-hero {
+    padding: 16px !important;
+    gap: 12px !important;
+    border-radius: 14px !important;
+  }
+
+  .hero-card {
+    flex-wrap: wrap;
+  }
+
+  .hero-left {
+    flex-wrap: wrap;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .hero-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+
+  .hero-icon-box img {
+    width: 28px;
+    height: 28px;
+  }
+
+  .hero-title {
+    font-size: 1.18rem !important;
+    line-height: 1.25;
+  }
+
+  .hero-sub,
+  .hero-desc,
+  .hero-eyebrow {
+    font-size: 0.8rem !important;
+  }
+
+  .hero-stats,
+  .hero-top {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Panels & filter bars: tighter padding, full-width search fields. */
+  .filter-panel,
+  .controls-panel,
+  .panel,
+  .kpi-group {
+    padding: 14px !important;
+    border-radius: 14px !important;
+  }
+
+  .search-row,
+  .controls-row,
+  .toolbar,
+  .inv-controls {
+    gap: 8px !important;
+  }
+
+  .search-box {
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+
+  .search-row > select,
+  .search-row > button,
+  .filter-select {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  /* 16px form controls prevent iOS Safari from zooming in on focus. */
+  input[type="text"],
+  input[type="search"],
+  input[type="number"],
+  input:not([type]),
+  select,
+  textarea,
+  .search-box input,
+  .search-input,
+  .ome-side-search {
+    font-size: 16px !important;
+  }
+
+  /* Comfortable touch targets. */
+  .ome-nav-btn,
+  .main-tab-btn,
+  .tab-btn,
+  .mode-tab-btn,
+  .page-btn,
+  .ver-pill,
+  .dim-tab,
+  .pager-btn,
+  .filter-btn,
+  .reset-filter-btn,
+  .clear-search-btn,
+  .toggle-pill,
+  .modal-close,
+  .modal-close-btn,
+  .modal-close-x,
+  .ome-side-link,
+  .ome-side-close {
+    min-height: 40px;
+    touch-action: manipulation;
+  }
+
+  /* Tab / pill rows scroll sideways instead of wrapping into tall stacks. */
+  .main-tabs,
+  .main-tabs-bar,
+  .tabs-bar,
+  .tab-row,
+  .version-pills,
+  .rank-pills,
+  .dim-pills,
+  .tier-pills,
+  .other-pills {
+    flex-wrap: nowrap !important;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .main-tabs::-webkit-scrollbar,
+  .main-tabs-bar::-webkit-scrollbar,
+  .tabs-bar::-webkit-scrollbar,
+  .tab-row::-webkit-scrollbar,
+  .version-pills::-webkit-scrollbar,
+  .rank-pills::-webkit-scrollbar,
+  .dim-pills::-webkit-scrollbar,
+  .tier-pills::-webkit-scrollbar,
+  .other-pills::-webkit-scrollbar {
+    display: none;
+  }
+
+  .main-tabs > *,
+  .main-tabs-bar > *,
+  .tabs-bar > *,
+  .tab-row > *,
+  .version-pills > *,
+  .rank-pills > *,
+  .dim-pills > *,
+  .tier-pills > *,
+  .other-pills > * {
+    flex-shrink: 0;
+  }
+
+  /* Modals: use the phone width and keep the close button reachable. */
+  .modal-overlay {
+    padding: 10px !important;
+  }
+
+  .modal-box,
+  .modal-dialog,
+  .mc-modal-box,
+  .lang-modal-box {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 88vh !important;
+    padding: 16px !important;
+    border-radius: 14px !important;
+  }
+
+  .modal-scroll-area {
+    max-height: 68vh;
+  }
+
+  /* Tables scroll horizontally instead of squashing their columns. */
+  .tbl-wrap,
+  .mc-grid-wrap,
+  .rank-table {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rank-table {
+    min-width: 520px;
+  }
+
+  .rank-table th,
+  .rank-table td {
+    padding: 8px 6px;
+  }
+
+  .rank-table th {
+    white-space: nowrap;
+  }
+
+  .pager {
+    gap: 8px;
+  }
+
+  .pager-btn {
+    flex: 1 1 auto;
+  }
+
+  /* Side menu drawer on phones. */
+  .ome-side-drawer {
+    width: min(86vw, 330px);
+    overscroll-behavior: contain;
+  }
+
+  .ome-side-toggle {
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 15px 10px 13px;
+  }
+
+  .ome-side-link {
+    padding: 10px;
+    font-size: 0.9rem;
+  }
+
+  .ome-side-nav {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Single-column cards/layouts on narrow portrait phones. */
+  .cards-grid,
+  .bosses-grid,
+  .gallery-grid,
+  .info-grid,
+  .quests-grid,
+  .world-grid,
+  .wp-grid,
+  .mods-grid,
+  .enchants-grid,
+  .excl-grid,
+  .mech-grid,
+  .charms-grid,
+  .grid-2,
+  .grid-3,
+  .xmas-gallery-grid,
+  .inline-shot-grid,
+  .overview-grid,
+  .charts-grid,
+  .recipes-grid,
+  .shop-showcase-grid,
+  .source-rates-grid,
+  .arena-stats-strip,
+  .adv-select-row,
+  .editor-row-grid,
+  .group-check-grid,
+  .phase-row,
+  .mode-switch-bar,
+  .specs-grid,
+  .biome-layout,
+  .search-sort-row,
+  .item-subgrid,
+  .quick-cmd-grid,
+  .left-sidebar,
+  .right-sidebar {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .hero-title {
+    font-size: 1.08rem !important;
+  }
+
+  .hero-card,
+  .hero-banner,
+  .biome-hero {
+    padding: 14px !important;
+  }
+
+  .filter-panel,
+  .controls-panel,
+  .panel,
+  .kpi-group {
+    padding: 12px !important;
+  }
+
+  .mc-grid {
+    grid-template-columns: repeat(9, 36px) !important;
+  }
+}

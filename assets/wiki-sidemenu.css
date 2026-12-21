@@ -1,0 +1,272 @@
+/* Shared side menu (drawer) for all One More Expedition Wiki pages.
+   Loaded after wiki-header.css; markup is injected by wiki-sidemenu.js. */
+
+.ome-side-toggle {
+  position: fixed;
+  left: 16px;
+  bottom: 18px;
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px 10px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 196, 81, 0.55);
+  background: rgba(11, 15, 23, 0.94);
+  color: #f5c451;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.ome-side-toggle:hover {
+  transform: translateY(-2px);
+  background: rgba(21, 28, 42, 0.97);
+  border-color: rgba(245, 196, 81, 0.9);
+}
+
+.ome-side-toggle:focus-visible,
+.ome-side-close:focus-visible,
+.ome-side-link:focus-visible,
+.ome-side-search:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.ome-side-toggle-icon {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+
+.ome-side-toggle-icon span {
+  display: block;
+  width: 16px;
+  height: 2.5px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.ome-side-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1150;
+  background: rgba(4, 7, 13, 0.62);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.ome-side-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.ome-side-drawer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 1200;
+  width: min(308px, 88vw);
+  display: flex;
+  flex-direction: column;
+  background: rgba(11, 15, 23, 0.98);
+  border-right: 1px solid rgba(245, 196, 81, 0.28);
+  box-shadow: 16px 0 44px rgba(0, 0, 0, 0.6);
+  transform: translateX(-105%);
+  transition: transform 0.28s cubic-bezier(0.22, 0.9, 0.3, 1);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #e2e8f0;
+}
+
+.ome-side-drawer.open {
+  transform: translateX(0);
+}
+
+.ome-side-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ome-side-head-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 7px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ome-side-head-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+  flex: 1;
+}
+
+.ome-side-head-title {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ome-side-head-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #f5c451;
+}
+
+.ome-side-close {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ome-side-close:hover {
+  background: rgba(56, 189, 248, 0.16);
+  color: #ffffff;
+}
+
+.ome-side-search-wrap {
+  padding: 12px 16px 4px;
+}
+
+.ome-side-search {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.ome-side-search::placeholder {
+  color: #64748b;
+}
+
+.ome-side-nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 12px 20px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 196, 81, 0.45) transparent;
+}
+
+.ome-side-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ome-side-nav::-webkit-scrollbar-thumb {
+  background: rgba(245, 196, 81, 0.4);
+  border-radius: 3px;
+}
+
+.ome-side-group-title {
+  margin: 16px 6px 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.ome-side-group:first-child .ome-side-group-title {
+  margin-top: 8px;
+}
+
+.ome-side-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  margin: 2px 0;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  color: #cbd5e1;
+  text-decoration: none;
+  font-size: 0.87rem;
+  font-weight: 700;
+  line-height: 1.3;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+.ome-side-link:hover {
+  color: #ffffff;
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.4);
+  transform: translateX(2px);
+}
+
+.ome-side-link.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, rgba(245, 196, 81, 0.22), rgba(56, 189, 248, 0.20));
+  border-color: rgba(245, 196, 81, 0.75);
+  box-shadow: 0 0 14px rgba(245, 196, 81, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.ome-side-link img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  flex-shrink: 0;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+}
+
+.ome-side-empty {
+  display: none;
+  margin: 18px 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  text-align: center;
+}
+
+body.ome-side-locked {
+  overflow: hidden;
+}
+
+@media (max-width: 680px) {
+  .ome-side-toggle {
+    left: 12px;
+    bottom: 14px;
+    padding: 9px 14px 9px 12px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ome-side-drawer,
+  .ome-side-overlay,
+  .ome-side-toggle,
+  .ome-side-link {
+    transition: none;
+  }
+}
