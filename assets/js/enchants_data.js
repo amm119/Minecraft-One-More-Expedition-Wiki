@@ -554,8 +554,8 @@ window.ALL_ENCHANTMENTS = [
     "conflicts": [
       "expedition:divans_blessing"
     ],
-    "description": "Effect: ??? | How to obtain: ??? — A shattered echo from the depths of Mythical vessels awaits awakening. [ULTIMATE]",
-    "desc_vi": "Chức năng: ??? | Cách sở hữu: ??? — Tiếng vọng vỡ vụn từ những chiếc rương Mythical đang chờ được đánh thức. [ULTIMATE]",
+    "description": "+15% per level to all Mine Treasure chest spawn chances. Auto-devours Common, Rare, and Epic chests into Enchanted Material Gacha with +6% per level double-drop chance. How to obtain: Nightmare's Fragment (???). [ULTIMATE]",
+    "desc_vi": "+15% mỗi cấp tỉ lệ xuất hiện tất cả các hạng rương Mine Treasure. Tự động hấp thụ rương Common, Rare và Epic thành Gacha Enchanted Materials kèm +6% mỗi cấp tỉ lệ nhân đôi phần thưởng. Cách sở hữu: Nightmare's Fragment (???). [ULTIMATE]",
     "give_command": "???",
     "item_cats": [
       "pickaxe"
@@ -760,9 +760,9 @@ window.ALL_ENCHANTMENTS = [
         "name": "Sacrifice"
       }
     ],
-    "description": "Completely prevents the item from losing durability on use. How to obtain: Mystery (???). [ULTIMATE]",
+    "description": "Completely prevents the item from losing durability and automatically restores damaged items back to 100% durability. How to obtain: Mystery (???). [ULTIMATE]",
     "give_command": "/give @p enchanted_book[enchantments={levels:{\"enchantencore:infinity_durability\":1}}] 1",
-    "desc_vi": "Ngăn vật phẩm bị hao hụt độ bền hoàn toàn khi sử dụng. Cách sở hữu: Bí ẩn (???). [ULTIMATE]",
+    "desc_vi": "Ngăn vật phẩm bị giảm độ bền hoàn toàn và tự động hồi về 100% độ bền kể cả khi đã hư hỏng trước đó. Cách sở hữu: Bí ẩn (???). [ULTIMATE]",
     "item_cats": [
       "tools",
       "universal"
@@ -5808,9 +5808,9 @@ window.ALL_ENCHANTMENTS = [
     "supported_display": "Pickaxes",
     "exclusive_groups": [],
     "conflicts": [],
-    "description": "Grants an ultra-rare chance while mining stone or ores to drop Divan's Alloy (1/200,000 at Lv III, equal to 1/8 of Mythic chest rate). Obtained exclusively from Compact milestones.",
+    "description": "Grants an ultra-rare chance while mining eligible stone or ores to drop Divan's Alloy straight into your inventory (overflow goes to /stash). Daily cap: 5 Alloys/day. Obtained exclusively from Compact milestones.",
     "give_command": "/give @p enchanted_book[enchantments={levels:{\"expedition:divans_treasure\":5}}] 1",
-    "desc_vi": "Tỉ lệ cực hiếm khi đào đá hoặc quặng để rơi Divan's Alloy (1/200,000 ở Lv III, bằng 1/8 tỉ lệ rương Mythic). Chỉ nhận được từ mốc nén của Compact.",
+    "desc_vi": "Tỉ lệ cực hiếm khi đào đá hoặc quặng hợp lệ để nhận thẳng Divan's Alloy vào túi đồ (đầy túi tự chuyển vào /stash). Giới hạn: 5 Alloy/ngày. Chỉ nhận được từ mốc nén của Compact.",
     "item_cats": [
       "pickaxe"
     ]
