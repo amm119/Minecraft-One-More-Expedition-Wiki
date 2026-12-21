@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
@@ -344,73 +344,32 @@
     </section>
 
     <div class="main-tabs">
-      <button class="main-tab-btn active" data-tab="rework" onclick="switchReworkOrTab('rework')" id="tabBtnRework"><img class="mc-pixel" src="assets/icons/chest_front.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px;" />Rework 2026 &amp; Loot</button>
-      <button class="main-tab-btn" data-tab="pickaxe" onclick="switchReworkOrTab('pickaxe')" id="tabBtnPickaxe"><img class="mc-pixel" src="assets/icons/netherite_pickaxe.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px;" />Cơ Chế Pickaxe &amp; 24 Stats</button>
-      <button class="main-tab-btn" data-tab="biomes" onclick="switchReworkOrTab('biomes')" id="tabBtnBiomes">1. Kho Báu Theo Biome (23)</button>
-      <button class="main-tab-btn" data-tab="rates" onclick="switchReworkOrTab('rates')" id="tabBtnRates">2. Cơ Chế &amp; Tỉ Lệ Rơi (43 Block)</button>
-      <button class="main-tab-btn" data-tab="mythical" onclick="switchReworkOrTab('mythical')" id="tabBtnMythical">3. Mythical, Runes &amp; Totems</button>
-      <button class="main-tab-btn" data-tab="custom" onclick="switchReworkOrTab('custom')" id="tabBtnCustom">4. Vật Phẩm Đặc Biệt (28)</button>
+      <button class="main-tab-btn active" data-tab="biomes" onclick="switchMiningTab('biomes')" id="tabBtnBiomes"><img class="mc-pixel" src="assets/icons/chest_front.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px;" />1. Biome Chests (23)</button>
+      <button class="main-tab-btn" data-tab="pickaxe" onclick="switchMiningTab('pickaxe')" id="tabBtnPickaxe"><img class="mc-pixel" src="assets/icons/netherite_pickaxe.png" alt="" style="width:16px;height:16px;vertical-align:-3px;margin-right:5px;" />2. Pickaxe Upgrades</button>
     </div>
 
-    <!-- TAB 0A (DEFAULT): REWORK 2026 & LOOT -->
-    <section class="panel active" id="panel-rework">
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="rwHeroTitle">Tổng Quan Mining Rework 2026</h2>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <code>/mine</code>
-            <code>/pickaxe</code>
-            <code>/mineforge</code>
-            <code>/trigger mt_stats</code>
+    <!-- TAB 1 (DEFAULT): BIOME CHESTS (23) -->
+    <section class="panel active" id="panel-biomes">
+      <div class="biome-layout">
+        <aside class="biome-sidebar">
+          <input type="text" class="ctrl-input" id="biomeNameSearch" placeholder="Tìm Biome..." oninput="renderBiomeSidebar()" />
+          <div class="dim-pills" id="dimPills"></div>
+          <div class="biome-list" id="biomeList"></div>
+        </aside>
+
+        <div class="sec-card" style="margin-bottom:0;" id="biomeDetailPane">
+          <div class="biome-hero" id="biomeHero"></div>
+          <div id="biomeExclusivesWrap"></div>
+          <div class="controls-row">
+            <div class="tier-pills" id="tierFilterPills"></div>
+            <input type="text" class="ctrl-input" id="biomeLootSearch" style="flex:1;min-width:180px;" placeholder="Tìm vật phẩm trong Biome này..." oninput="renderBiomeDetail()" />
           </div>
+          <div id="biomeTiersContainer"></div>
         </div>
-        <p class="sec-sub" id="rwHeroSub"></p>
-        <div class="mech-grid" id="rwOverviewGrid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="rwLootTitle">Cấu Trúc Loot Rương Mine Treasure Hiện Tại</h2>
-        </div>
-        <p class="sec-sub" id="rwLootSub"></p>
-        <div class="tbl-wrap" style="border:1px solid var(--border-card);border-radius:12px;">
-          <table>
-            <thead>
-              <tr>
-                <th id="rwThLootTier">Hạng Rương</th>
-                <th id="rwThLootScope">Phạm Vi</th>
-                <th id="rwThLootDesc">Nội Dung Rơi Ra</th>
-              </tr>
-            </thead>
-            <tbody id="rwLootBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="rwOldTitle">Tình Trạng Đồ Cũ (Legacy / Unobtainable)</h2>
-        </div>
-        <div class="mech-grid" id="rwOldGrid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="rwNightmareTitle">Chuỗi Chế Tạo Nightmare's Echo (Anvil 2 Chiều)</h2>
-        </div>
-        <div class="mech-grid" id="rwNightmareGrid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="rwForgeTitle">Mining Forge (/mineforge) &amp; Bộ Lọc Theo Icon</h2>
-        </div>
-        <p class="sec-sub" id="rwForgeSub"></p>
-        <div class="mech-grid" id="rwForgeGrid"></div>
       </div>
     </section>
 
-    <!-- TAB 0B: PICKAXE INFUSION MECHANICS & ALL 24 STATS (NO ITEM->STAT MAPPING) -->
+    <!-- TAB 2: PICKAXE UPGRADES -->
     <section class="panel" id="panel-pickaxe">
       <div class="sec-card">
         <div class="sec-head">
@@ -458,7 +417,6 @@
         <div class="sec-head">
           <h2 class="sec-title" id="pkStatsTitle">Toàn Bộ 24 Chỉ Số Có Thể Roll (6 Nhóm Affinity)</h2>
         </div>
-        <p class="sec-sub" id="pkStatsSub"></p>
         <div class="tbl-wrap" style="border:1px solid var(--border-card);border-radius:12px;">
           <table>
             <thead>
@@ -475,116 +433,12 @@
       </div>
     </section>
 
-    <!-- TAB 1: BIOME-FIRST EXPLORER -->
-    <section class="panel" id="panel-biomes">
-      <div class="biome-layout">
-        <aside class="biome-sidebar">
-          <input type="text" class="ctrl-input" id="biomeNameSearch" placeholder="Tìm Biome..." oninput="renderBiomeSidebar()" />
-          <div class="dim-pills" id="dimPills"></div>
-          <div class="biome-list" id="biomeList"></div>
-        </aside>
-
-        <div class="sec-card" style="margin-bottom:0;" id="biomeDetailPane">
-          <div class="biome-hero" id="biomeHero"></div>
-          <div id="biomeExclusivesWrap"></div>
-          <div class="controls-row">
-            <div class="tier-pills" id="tierFilterPills"></div>
-            <input type="text" class="ctrl-input" id="biomeLootSearch" style="flex:1;min-width:180px;" placeholder="Tìm vật phẩm trong Biome này..." oninput="renderBiomeDetail()" />
-          </div>
-          <div id="biomeTiersContainer"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: MECHANICS & DROP RATES -->
-    <section class="panel" id="panel-rates">
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="mechTitle">Cơ Chế Hoạt Động (Mine Treasure v1.6.5)</h2>
-          <code>/mine (/mining)</code>
-        </div>
-        <div class="mech-grid" id="mechGrid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="charmTitle">4 Loại Charm Tăng Tỉ Lệ (+25% Tất Cả Hạng Rương)</h2>
-        </div>
-        <p class="sec-sub" id="charmSub"></p>
-        <div class="charms-grid" id="charmsGrid"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="expEnchTitle">Phù Phép Hỗ Trợ Đào Kho Báu (Expedition Enchants)</h2>
-          <a href="enchants.html" class="back-btn" style="padding:5px 12px;font-size:0.78rem;" id="expEnchLink">Xem tất cả trong Bách Khoa Phù Phép →</a>
-        </div>
-        <p class="sec-sub" id="expEnchSub"></p>
-        <div class="excl-grid" id="expEnchGrid" style="margin-bottom:0;"></div>
-      </div>
-
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="ratesTitle">Bảng Tỉ Lệ Rơi Chính Xác Theo 43 Block (Standard Mode)</h2>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button type="button" class="toggle-btn" id="charmToggleBtn" onclick="toggleCharmPreview()">
-              <span id="charmToggleText">Charm: TẮT</span>
-            </button>
-            <select id="luckEnchantSel" class="ctrl-input" style="width:auto;padding:6px 10px;font-size:0.8rem;" onchange="renderRatesPanel()">
-              <option value="0">Luck of the Mine: Lv 0</option>
-              <option value="1">Luck of the Mine: Lv I (+10%)</option>
-              <option value="2">Luck of the Mine: Lv II (+20%)</option>
-              <option value="3">Luck of the Mine: Lv III (+30%)</option>
-              <option value="4">Luck of the Mine: Lv IV (+40%)</option>
-              <option value="5">Luck of the Mine: Lv V (+50%)</option>
-            </select>
-            <button type="button" class="toggle-btn" id="blessingToggleBtn" onclick="toggleBlessingsPreview()">
-              <span id="blessingToggleText">Blessings: TẮT</span>
-            </button>
-          </div>
-        </div>
-        <p class="sec-sub" id="ratesSub"></p>
-        <div class="tbl-wrap" style="border:1px solid var(--border-card);border-radius:12px;">
-          <table>
-            <thead>
-              <tr>
-                <th id="thTier">Nhóm Block &amp; Hệ Số</th>
-                <th class="t-common">Common</th>
-                <th class="t-rare">Rare</th>
-                <th class="t-epic">Epic</th>
-                <th class="t-legendary">Legendary</th>
-                <th class="t-mythical">Mythical</th>
-              </tr>
-            </thead>
-            <tbody id="ratesBody"></tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: MYTHICAL, RUNES & TOTEMS -->
-    <section class="panel" id="panel-mythical">
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="mythTitle">Kho Báu Mythical, Runes &amp; Totems</h2>
-          <input type="text" class="ctrl-input" id="mythSearch" style="max-width:280px;" placeholder="Tìm kiếm..." oninput="renderMythicalPanel()" />
-        </div>
-        <div class="sub-pills" id="mythSubPills"></div>
-        <div class="excl-grid" id="mythGrid"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: CUSTOM ITEMS -->
-    <section class="panel" id="panel-custom">
-      <div class="sec-card">
-        <div class="sec-head">
-          <h2 class="sec-title" id="customTitle">28 Vật Phẩm Đặc Biệt (Custom Items &amp; Artifacts)</h2>
-          <input type="text" class="ctrl-input" id="customSearch" style="max-width:280px;" placeholder="Tìm kiếm..." oninput="renderCustomPanel()" />
-        </div>
-        <p class="sec-sub" id="customSub"></p>
-        <div class="excl-grid" id="customGrid"></div>
-      </div>
-    </section>
+    <!-- Hidden stubs so encrypted minetreasure.js initializes Biome Chests without missing-element errors -->
+    <div style="display:none;" aria-hidden="true">
+      <div id="panel-rates"><span id="mechTitle"></span><div id="mechGrid"></div><span id="charmTitle"></span><p id="charmSub"></p><div id="charmsGrid"></div><span id="expEnchTitle"></span><a id="expEnchLink"></a><p id="expEnchSub"></p><div id="expEnchGrid"></div><span id="ratesTitle"></span><button id="charmToggleBtn"><span id="charmToggleText"></span></button><select id="luckEnchantSel"><option value="0">0</option></select><button id="blessingToggleBtn"><span id="blessingToggleText"></span></button><p id="ratesSub"></p><span id="thTier"></span><table><tbody id="ratesBody"></tbody></table></div>
+      <div id="panel-mythical"><span id="mythTitle"></span><input id="mythSearch" /><div id="mythSubPills"></div><div id="mythGrid"></div></div>
+      <div id="panel-custom"><span id="customTitle"></span><input id="customSearch" /><p id="customSub"></p><div id="customGrid"></div></div>
+    </div>
   </main>
 
   <script src="assets/pages/minetreasure.js"></script>
