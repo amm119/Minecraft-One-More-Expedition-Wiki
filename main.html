@@ -1201,6 +1201,38 @@
   <meta name="robots" content="noai, noimageai" />
   <meta name="copyright" content="One More Expedition — All Rights Reserved" />
   <script src="assets/wiki-guard.js"></script>
+  <style>
+    @keyframes omeMiningGlow {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(245, 196, 81, 0.45), 0 0 26px rgba(56, 189, 248, 0.22), inset 0 0 12px rgba(245, 196, 81, 0.10);
+        border-color: rgba(245, 196, 81, 0.85);
+      }
+      50% {
+        box-shadow: 0 0 22px rgba(56, 189, 248, 0.65), 0 0 38px rgba(245, 196, 81, 0.40), inset 0 0 18px rgba(56, 189, 248, 0.16);
+        border-color: rgba(56, 189, 248, 0.95);
+      }
+    }
+    a.ome-mining-highlight {
+      position: relative;
+      animation: omeMiningGlow 2.4s ease-in-out infinite;
+      background: linear-gradient(135deg, rgba(245, 196, 81, 0.14), rgba(56, 189, 248, 0.12), rgba(18, 24, 38, 0.94)) !important;
+      border-width: 1.5px !important;
+    }
+    .ome-mining-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f5c451, #38bdf8);
+      color: #0b1120;
+      box-shadow: 0 0 10px rgba(245, 196, 81, 0.6);
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body>
   <div class="minecraft-bg-fixed" id="mcBgFixed">
@@ -1462,5 +1494,6 @@
   </div>
 
   <script src="assets/pages/main.js"></script>
+  <script src="assets/pages/main_v19.js?v=20261221"></script>
 </body>
 </html>
